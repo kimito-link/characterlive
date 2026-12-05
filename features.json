@@ -1,0 +1,38 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（ゆっくり3人組の紹介）",
+      "anchors": [{ "file": "index.html", "contains": "<title>characterlive — ゆっくり3人組が、配信を盛り上げます。</title>" }],
+      "smoke": [{ "path": "/", "contains": "ゆっくり3人組が、配信を盛り上げます" }]
+    },
+    {
+      "name": "3人がふわふわ動く部品（startCharaLive）",
+      "anchors": [
+        { "file": "src/lib/charaLiveController.js", "contains": "export function startCharaLive" },
+        { "file": "src/index.js", "contains": "startCharaLive," }
+      ]
+    },
+    {
+      "name": "3人と話してみる画面",
+      "anchors": [{ "file": "talk.html", "contains": "<title>characterlive — 話してみる</title>" }],
+      "smoke": [{ "path": "/talk", "contains": "話してみる" }]
+    },
+    {
+      "name": "会話の返事を作る API（/api/chat）",
+      "anchors": [
+        { "file": "api/chat.js", "contains": "export function createHandler" },
+        { "file": "api/chat.js", "contains": "export default createHandler();" }
+      ]
+    },
+    {
+      "name": "配信ソフトに重ねる画面（クロマキー）",
+      "anchors": [{ "file": "overlay.html", "contains": "<title>characterlive — 配信用（クロマキー）</title>" }],
+      "smoke": [{ "path": "/overlay", "contains": "配信用（クロマキー）" }]
+    },
+    {
+      "name": "3人がふわふわしているだけのデモページ",
+      "anchors": [{ "file": "demo.html", "contains": "<title>characterlive — 3人がふわふわしているだけのページ</title>" }]
+    }
+  ]
+}
